@@ -1,0 +1,365 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="小松商業高校1年生と小松YEGの連携事業企画案。双方の強み、100分の授業設計、次年度につなぐ成果指標をまとめました。">
+  <title>小松商業高校 × 小松YEG｜キャリア教育・地域連携事業 企画案</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #172e2a;
+      --muted: #4e615c;
+      --teal: #146457;
+      --deep: #143b34;
+      --line: #d5ded8;
+      --paper: #fff;
+      --page: #f4f6f2;
+      --pale: #edf5ef;
+      --warm: #f4f0e6;
+      --accent: #d8eda1;
+      --sans: "Hiragino Kaku Gothic ProN", "Yu Gothic", "Noto Sans CJK JP", Meiryo, sans-serif;
+      --serif: "Hiragino Mincho ProN", "Yu Mincho", "Noto Serif CJK JP", serif;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-padding-top: 82px; }
+    body { margin: 0; background: var(--page); color: var(--ink); font: 400 15px/1.8 var(--sans); overflow-wrap: anywhere; }
+    h1, h2, h3, p, ol, ul, dl, dd, figure { margin: 0; }
+    h2, h3 { line-height: 1.45; }
+    a { color: var(--teal); text-underline-offset: .19em; }
+    a:hover { text-decoration-thickness: 2px; }
+    :focus-visible { outline: 3px solid #9f6100; outline-offset: 4px; }
+    .shell { width: min(1100px, calc(100% - 64px)); margin-inline: auto; }
+    .skip-link { position: absolute; top: -5rem; left: 1rem; z-index: 10; padding: 8px 16px; background: var(--paper); }
+    .skip-link:focus { top: 1rem; }
+
+    .site-header { position: sticky; top: 0; z-index: 5; border-bottom: 1px solid var(--line); background: var(--page); }
+    .site-header .shell { display: flex; align-items: center; justify-content: space-between; gap: 18px; min-height: 62px; }
+    .identity { font-weight: 750; white-space: nowrap; }
+    .identity span { margin-inline: .22em; color: var(--teal); }
+    .header-actions, .site-nav { display: flex; align-items: center; gap: 18px; }
+    .site-nav a { color: var(--ink); font-size: .85rem; font-weight: 700; text-decoration: none; }
+    .site-nav a:hover { text-decoration: underline; }
+    .print-button { padding: 6px 13px; border: 1px solid #a9bbb2; border-radius: 6px; background: var(--paper); color: var(--deep); font: 700 .82rem/1.7 var(--sans); white-space: nowrap; cursor: pointer; }
+    .print-button:hover { background: var(--pale); }
+
+    main.shell { padding-top: 28px; padding-bottom: 38px; }
+    .hero { display: grid; grid-template-columns: 1fr minmax(216px, .37fr); align-items: end; gap: clamp(24px, 4vw, 64px); padding: clamp(28px, 5vw, 60px); border-radius: 20px; background: var(--deep); color: #fff; }
+    .hero-kicker { color: var(--accent); font-size: .82rem; font-weight: 700; letter-spacing: .08em; }
+    .hero h1 { margin-top: 14px; font: 700 clamp(2rem, 4.8vw, 3.5rem)/1.32 var(--serif); letter-spacing: .02em; }
+    .hero-lead { max-width: 40em; margin-top: 22px; color: #edf5ef; }
+    .hero-meta { display: grid; gap: 13px; padding-left: 20px; border-left: 1px solid #52746b; }
+    .hero-meta dt { color: #c8ded4; font-size: .77rem; }
+    .hero-meta dd { font-weight: 700; }
+
+    .section { margin-top: 24px; padding: clamp(24px, 4vw, 45px); border: 1px solid var(--line); border-radius: 16px; background: var(--paper); }
+    .section h2 { font-size: clamp(1.55rem, 2.8vw, 2.05rem); letter-spacing: .015em; }
+    .section-intro { margin-top: 9px; color: var(--muted); }
+    .subhead { margin: 24px 0 9px; font-size: 1.12rem; }
+    .source { display: block; margin-top: .3em; color: var(--muted); font-size: .8rem; line-height: 1.65; }
+    .source a { display: inline-block; margin-right: .75em; }
+    .small { color: var(--muted); font-size: .83rem; line-height: 1.65; }
+    .table-frame { margin-top: 17px; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }
+    table { width: 100%; border-collapse: collapse; font-size: .91rem; line-height: 1.68; }
+    th, td { padding: 11px 14px; border-bottom: 1px solid var(--line); vertical-align: top; text-align: left; }
+    thead th { background: var(--pale); color: var(--deep); }
+    tbody th { color: var(--deep); font-weight: 700; }
+    tbody tr:last-child > * { border-bottom: 0; }
+    .compare thead th:first-child, .compare tbody th { width: 18%; }
+    .compare thead th:not(:first-child) { width: 41%; }
+    .compare tbody th { background: #fafbf9; }
+
+    .local-case { margin-top: 16px; padding: 14px 17px; border-left: 4px solid var(--teal); border-radius: 0 8px 8px 0; background: var(--pale); }
+    .local-case h3 { margin-bottom: 4px; font-size: 1rem; }
+    .grade-path { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; padding: 0; list-style: none; }
+    .grade-path li { padding: 12px 13px; border-top: 2px solid #93b7a8; background: #f6f8f5; }
+    .grade { display: block; color: var(--teal); font-size: .77rem; font-weight: 700; }
+    .grade-path strong { display: block; margin: 2px 0 3px; }
+    .grade-path p { font-size: .86rem; line-height: 1.6; }
+
+    .staffing { margin-top: 13px; padding: 10px 14px; border-left: 3px solid #8caf9d; background: var(--pale); font-size: .89rem; }
+    .schedule col.time-col { width: 15%; }
+    .schedule col.activity-col { width: 24%; }
+    .schedule .time { white-space: nowrap; font-variant-numeric: tabular-nums; }
+    .schedule .break-row td { padding-block: 6px; background: #f5f6f3; color: var(--muted); font-size: .83rem; }
+    .example { margin-top: 16px; padding: 14px 16px; border-radius: 9px; background: var(--warm); }
+    .example figcaption { font-weight: 750; }
+    .example dl { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px 18px; margin-top: 8px; }
+    .example dt { color: var(--deep); font-size: .8rem; font-weight: 700; }
+    .example dd { font-size: .87rem; line-height: 1.6; }
+
+    .goals { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-top: 17px; }
+    .goal { padding: 15px 15px 14px; border: 1px solid var(--line); border-radius: 9px; background: #f8faf7; }
+    .goal-owner { color: var(--teal); font-size: .78rem; font-weight: 750; }
+    .goal h3 { margin-top: 3px; font-size: 1rem; }
+    .goal-number { margin-block: 4px 3px; color: var(--deep); font-size: 1.8rem; font-weight: 800; line-height: 1.4; font-variant-numeric: tabular-nums; }
+    .goal-number span { margin-left: .28em; font-size: .45em; font-weight: 700; }
+    .goal-summary { font-size: .88rem; line-height: 1.65; }
+    .measurements tbody th { width: 23%; }
+    .handoff { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; padding: 0; list-style: none; }
+    .handoff li { padding-top: 9px; border-top: 2px solid var(--line); font-size: .87rem; line-height: 1.65; }
+    .handoff strong { display: block; margin-bottom: 3px; color: var(--deep); }
+    .member-note { margin-top: 15px; font-size: .87rem; }
+
+    .cases tbody th { width: 23%; }
+    .case-year { display: block; color: var(--muted); font-size: .76rem; font-weight: 500; }
+    .conclusion { margin-top: 21px; padding: 15px 18px; border-left: 4px solid var(--teal); border-radius: 0 8px 8px 0; background: var(--pale); }
+    .conclusion h3 { margin-bottom: 4px; font-size: 1.03rem; }
+    .doc-footer { margin-top: 17px; color: var(--muted); font-size: .77rem; text-align: right; }
+
+    @media (max-width: 790px) {
+      .shell { width: calc(100% - 34px); }
+      .hero { grid-template-columns: 1fr; align-items: start; }
+      .hero-meta { grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: start; padding: 12px 0 0; border-top: 1px solid #52746b; border-left: 0; }
+      .header-actions, .site-nav { gap: 12px; }
+    }
+
+    @media (max-width: 600px) {
+      html { scroll-padding-top: 16px; }
+      .site-header { position: static; }
+      .site-header .shell { display: grid; grid-template-columns: 1fr auto; gap: 2px 10px; padding-block: 9px; }
+      .header-actions { display: contents; }
+      .print-button { grid-column: 2; grid-row: 1; }
+      .site-nav { grid-column: 1 / -1; flex-wrap: wrap; gap: 7px 15px; }
+      .site-nav a { padding-block: 4px; }
+      main.shell { padding-top: 15px; }
+      .hero { padding: 25px 20px; border-radius: 13px; }
+      .hero h1 { font-size: clamp(1.5rem, 7.2vw, 2rem); }
+      .hero-meta { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .hero-meta > div:last-child { grid-column: 1 / -1; }
+      .section { margin-top: 14px; padding: 21px 16px; border-radius: 12px; }
+      .grade-path, .goals, .handoff { grid-template-columns: 1fr; }
+      .stack-table, .stack-table tbody, .stack-table tr { display: block; }
+      .stack-table colgroup { display: none; }
+      .stack-table thead { position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+      .stack-table tbody tr { padding: 9px 12px; border-bottom: 1px solid var(--line); }
+      .stack-table tbody tr:last-child { border-bottom: 0; }
+      .stack-table tbody :is(th, td) { display: block; width: auto; padding: 2px 0; border: 0; background: transparent; }
+      .compare tbody th, .measurements tbody th, .cases tbody th { width: auto; }
+      .compare .mobile-label { display: block; margin-top: .35em; color: var(--teal); font-size: .77rem; font-weight: 700; }
+      .schedule .time { color: var(--teal); font-size: .8rem; }
+      .schedule .break-row { background: #f5f6f3; }
+      .schedule .break-row td { padding: 0; }
+      .example dl { grid-template-columns: 1fr; gap: 6px; }
+    }
+
+    @media screen and (min-width: 601px) { .mobile-label { display: none; } }
+
+    @page { size: A4; margin: 12mm 13mm 13mm; }
+    @media print {
+      :root { --page: #fff; }
+      body { background: #fff; font-size: 9.5pt; line-height: 1.59; }
+      .site-header, .skip-link, .mobile-label { display: none; }
+      .shell { width: 100%; }
+      main.shell { padding: 0; }
+      .hero { grid-template-columns: 1fr 33%; gap: 15px; padding: 16px 19px; border: 1px solid var(--line); border-radius: 8px; background: var(--pale); color: var(--ink); }
+      .hero-kicker, .hero-meta dt { color: var(--teal); font-size: 8pt; }
+      .hero h1 { margin-top: 5px; font-size: 24pt; }
+      .hero-lead { margin-top: 7px; color: var(--ink); }
+      .hero-meta { display: grid; grid-template-columns: 1fr; gap: 3px; padding-left: 12px; border: 0; border-left: 1px solid var(--line); }
+      .section { margin-top: 13px; padding: 0; border: 0; border-radius: 0; }
+      .section.new-page { margin-top: 0; break-before: page; }
+      .section h2 { font-size: 17pt; }
+      .section-intro { margin-top: 4px; }
+      .subhead { margin: 11px 0 5px; font-size: 11.5pt; }
+      .source, .small { font-size: 7.7pt; }
+      .table-frame { margin-top: 8px; border-radius: 5px; }
+      table { font-size: 8.8pt; line-height: 1.55; }
+      td, th { padding: 6px 8px; }
+      tr, .goal, .local-case, .example, .conclusion { break-inside: avoid; }
+      h2, h3 { break-after: avoid; }
+      .local-case, .example, .conclusion { margin-top: 8px; padding: 8px 10px; }
+      .local-case h3, .conclusion h3 { font-size: 10.5pt; }
+      .grade-path, .goals, .handoff { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 7px; }
+      .grade-path li, .goal { padding: 6px 8px; }
+      .grade-path p, .goal-summary, .handoff li, .member-note, .staffing, .example dd { font-size: 8.5pt; }
+      .grade, .goal-owner, .example dt { font-size: 7.6pt; }
+      .staffing { margin-top: 7px; padding: 5px 9px; }
+      .goals { margin-top: 8px; }
+      .goal h3 { margin-top: 1px; font-size: 10pt; }
+      .goal-number { font-size: 18pt; }
+      .example dl { gap: 4px 9px; margin-top: 4px; }
+      .member-note { margin-top: 8px; }
+      .handoff li { padding-top: 5px; }
+      .doc-footer { margin-top: 9px; font-size: 7.5pt; }
+      * { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">本文へ</a>
+  <header class="site-header">
+    <div class="shell">
+      <p class="identity">小松商業高校 <span>×</span> 小松YEG</p>
+      <div class="header-actions">
+        <nav class="site-nav" aria-label="目次">
+          <a href="#purpose">双方の強み</a>
+          <a href="#program">当日の進行</a>
+          <a href="#goals">ゴールと評価</a>
+        </nav>
+        <button class="print-button" id="print" type="button">印刷</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="shell" id="main">
+    <header class="hero">
+      <div>
+        <p class="hero-kicker">キャリア教育・地域連携事業 企画案</p>
+        <h1>自分を知り、<br>小松で働く人と考える</h1>
+        <p class="hero-lead">1年生は、地域で働く人との対話を通じて<strong>自分の興味や強みを言葉にする</strong>。小松YEGは、高校生の声を聴き、<strong>2年次の地域探究に協力する機会を学校と一つ決める</strong>。</p>
+      </div>
+      <dl class="hero-meta">
+        <div><dt>対象</dt><dd>小松商業高校 1年生 約110名</dd></div>
+        <div><dt>授業時間の想定</dt><dd>50分×2コマ（休憩別）</dd></div>
+        <div><dt>用いる地域の題材</dt><dd>小松市どんどんまつり</dd></div>
+      </dl>
+    </header>
+
+    <section class="section" id="purpose" aria-labelledby="purpose-title">
+      <h2 id="purpose-title">双方の強みと、この事業で得られること</h2>
+      <p class="section-intro">小松商業高校が授業で培う「相手と社会を考える力」を、小松YEGが持つ地域の仕事やまちづくりの具体例につなぎます。</p>
+      <div class="table-frame">
+        <table class="compare stack-table" role="table" aria-label="小松商業高校と小松YEGの特徴、提供できるもの、得られる成果">
+          <thead role="rowgroup">
+            <tr role="row"><th scope="col" role="columnheader">観点</th><th scope="col" role="columnheader">小松商業高校</th><th scope="col" role="columnheader">小松YEG</th></tr>
+          </thead>
+          <tbody role="rowgroup">
+            <tr role="row">
+              <th scope="row" role="rowheader">特徴・目指すこと</th>
+              <td role="cell"><span class="mobile-label" aria-hidden="true">小松商業高校</span>総合情報ビジネス科で、ビジネス基礎・情報処理・簿記などを学ぶ。石川県は会計の学びの充実を特色に挙げている。2年次からカレッジコースとビジネスコースに分かれ、3年次の課題研究では自分たちでテーマを設定する。<span class="source"><a href="https://cms.ishikawa-c.ed.jp/komash/file/4118#page=1">学校基本情報・スクールポリシー</a><a href="https://www.pref.ishikawa.lg.jp/kyoiku/school/gat8.html">石川県「商業に関する学科」</a></span></td>
+              <td role="cell"><span class="mobile-label" aria-hidden="true">小松YEG</span>青年経済人が業種を越えて学び合い、企業の発展と地域経済を支える団体。令和8年度は「Power to the KOMATSU 〜これまでとこれからを未来の小松に〜」を掲げ、会員一人ひとりの経験を小松の未来に生かすことを目指す。<span class="source"><a href="https://komatsu-yeg.com/about/">団体概要・令和8年度会長所信</a><a href="https://komatsu-yeg.com/member/">会員一覧</a></span></td>
+            </tr>
+            <tr role="row">
+              <th scope="row" role="rowheader">持ち寄れるもの</th>
+              <td role="cell"><span class="mobile-label" aria-hidden="true">小松商業高校</span>自己理解の授業で使った言葉と、高校生の生活者としての視点。商業の視点で「誰に、何を、どう届けるか」を考えられる。</td>
+              <td role="cell"><span class="mobile-label" aria-hidden="true">小松YEG</span>製造、建設、飲食、専門サービスなど、異なる仕事や進路を経験した会員。お客さんや地域の人の要望と、現場でできる工夫を具体的に伝えられる。</td>
+            </tr>
+            <tr role="row">
+              <th scope="row" role="rowheader">事業で得られること</th>
+              <td role="cell"><span class="mobile-label" aria-hidden="true">小松商業高校</span>生徒は、自分の関心がどんな仕事や役割につながるかを考えられる。学校には、2年次の探究に使える生徒の問いと、相談できる地域の窓口が残る。</td>
+              <td role="cell"><span class="mobile-label" aria-hidden="true">小松YEG</span>会員は、高校生が地域の仕事や活動に何を感じ、どこで参加を迷うかを知り、伝え方や企画の工夫に生かせる。学校との窓口をつくり、地域全体で次世代の学びを支えられる。</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <aside class="local-case" aria-labelledby="local-case-title">
+        <h3 id="local-case-title">共通の題材は、小松市どんどんまつり</h3>
+        <p>小松商業高校の3年生は、2025年度の課題研究で同まつりのスタンプラリーを実施しました。小松YEGも第50回（2026年）に準備から当日の運営まで関わっています。参加する側と運営する側の視点を持ち寄り、「どんな工夫があると高校生も参加しやすいか」を考えます。</p>
+        <p class="source"><a href="https://cms.ishikawa-c.ed.jp/komash/file/4324#page=1">小松商業高校「2025 課題研究」</a><a href="https://komatsu-yeg.com/news/53116/">小松YEG「第50回 小松市どんどんまつり」開催報告</a></p>
+      </aside>
+
+      <h3 class="subhead">学年をまたぐつながり</h3>
+      <ol class="grade-path">
+        <li><span class="grade">1年次 ｜ 今回の事業</span><strong>自分の関心を知る</strong><p>授業で気づいた自分のことを話し、対話や班活動を通じて関心を確かめる。</p></li>
+        <li><span class="grade">2年次 ｜ 学校から伺った方針</span><strong>社会を知り、課題を調べる</strong><p>今回の問いから、地域の人に聞き取りをするなどして、課題の背景や解決策を考える。</p></li>
+        <li><span class="grade">3年次 ｜ 学校の課題研究</span><strong>自分たちでテーマを深める</strong><p>テーマを設定し、調査・実践・発表に取り組む。</p></li>
+      </ol>
+    </section>
+
+    <section class="section new-page" id="program" aria-labelledby="program-title">
+      <h2 id="program-title">当日の進行</h2>
+      <p class="section-intro"><strong>共通テーマ</strong>　高校生が小松のお店や地域のイベントに関わりやすくなるには、どんな工夫があるだろう？</p>
+      <p class="staffing"><strong>20班（各5〜6名）、YEGは対話役10名＋全体進行1名を想定。</strong> 隣り合う2班を一組にし、前半は約11名で対話。後半は5〜6名の班に戻り、対話役は2班を順に回ります。</p>
+      <div class="table-frame">
+        <table class="schedule stack-table" role="table" aria-label="100分の授業進行。時間は休憩を除く経過分">
+          <colgroup><col class="time-col"><col class="activity-col"><col></colgroup>
+          <thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">経過時間</th><th scope="col" role="columnheader">活動</th><th scope="col" role="columnheader">進め方</th></tr></thead>
+          <tbody role="rowgroup">
+            <tr role="row"><td class="time" role="cell">0〜5分</td><th scope="row" role="rowheader">導入</th><td role="cell">先生が自己理解の授業を振り返り、今日も自分の興味や強みを確かめる時間だと伝える。</td></tr>
+            <tr role="row"><td class="time" role="cell">5〜25分</td><th scope="row" role="rowheader">自己紹介と対話</th><td role="cell">授業で書いた「興味・強み・大切にしたいこと」から一つと、そのきっかけになった経験をメモ。ペアで話してから班で共有し、聞き手は印象に残った言葉や行動を一つ返す。</td></tr>
+            <tr role="row"><td class="time" role="cell">25〜45分</td><th scope="row" role="rowheader">YEG会員の経験を聞く</th><td role="cell">4分の話と5分の質疑を2回。間の2分で隣の組と会員を交代し、異なる進路・仕事を経験した2名と話す。会員は「高校時代に迷ったこと」「進路を選んだ理由」「今は誰のためにどんな工夫をしているか」を伝える。</td></tr>
+            <tr role="row"><td class="time" role="cell">45〜50分</td><th scope="row" role="rowheader">地域の題材を知る</th><td role="cell">先輩のスタンプラリーを紹介し、共通テーマと班で考えることを説明する。まつり、商店街、通学路で見聞きした場面を一つ思い浮かべる。</td></tr>
+            <tr class="break-row" role="row"><td colspan="3" role="cell">休憩は学校の時程に合わせて設定</td></tr>
+            <tr role="row"><td class="time" role="cell">50〜77分</td><th scope="row" role="rowheader">地域課題を考える</th><td role="cell">KJ法を簡略化して行う。生徒が先に1枚1件で気づきを書き、YEGは別色の付箋で地域側の事情を加える。似た意見をまとめて「誰のどんな困りごと」を一つ選び、仮の解決案と確かめたい相手・質問をA3用紙に書く。</td></tr>
+            <tr role="row"><td class="time" role="cell">77〜90分</td><th scope="row" role="rowheader">発表する</th><td role="cell">全班が隣の班に1分で発表し、相手から質問を一つ受ける。その後、着目点が異なる3班ほどが全体に共有する。</td></tr>
+            <tr role="row"><td class="time" role="cell">90〜100分</td><th scope="row" role="rowheader">自分の学びを振り返る</th><td role="cell">最初のメモを見直し、会員の話や班での役割を通じて気づいたこと、きっかけとなった場面、次に試したいことを書く。会員の仕事で知った工夫も一つ記録する。</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <figure class="example">
+        <figcaption>班の発表例 ｜ 初めて来る高校生へ、まつりの楽しみ方を届ける</figcaption>
+        <dl>
+          <div><dt>高校生の視点</dt><dd>友達と行ってみたいけれど、会場で何ができるのか分かりにくい。</dd></div>
+          <div><dt>運営に関わる人の視点</dt><dd>公式案内で企画ごとの情報は出せる。初めての来場者が短い時間で回る順番も伝えられそう。</dd></div>
+          <div><dt>仮の解決案</dt><dd>「友達と30分で楽しむまつり」の回り方をつくり、学校の掲示やSNSで紹介する。</dd></div>
+          <div><dt>次に確かめたい問い</dt><dd>同級生に案内を見てもらい、「行ってみたい場所を選べるか」「あと何が分かれば行きやすいか」を聞く。</dd></div>
+        </dl>
+      </figure>
+    </section>
+
+    <section class="section new-page" id="goals" aria-labelledby="goals-title">
+      <h2 id="goals-title">ゴールと評価</h2>
+      <p class="section-intro">小松YEGが長期的に目指すのは、高校生が将来、小松で働くことや地域活動に関わることを選択肢にできる環境です。今回の事業では、生徒の学びと、次の授業で地域の人に相談できる状態を確認します。</p>
+
+      <div class="goals">
+        <article class="goal">
+          <p class="goal-owner">生徒・学校の主目標</p>
+          <h3>自分の関心を言葉にする</h3>
+          <p class="goal-number">80％以上<span>参加110名なら88名以上</span></p>
+          <p class="goal-summary">対話や班活動を通じて確かめた自分の関心と、次に試したいことを説明できる。</p>
+        </article>
+        <article class="goal">
+          <p class="goal-owner">学校とYEGの共通目標</p>
+          <h3>次の授業で使える問いを残す</h3>
+          <p class="goal-number">全班<span>20班想定</span></p>
+          <p class="goal-summary">二つの視点を持ち寄り、困りごと、仮の解決案、調べる相手と質問を一枚にまとめる。</p>
+        </article>
+        <article class="goal">
+          <p class="goal-owner">小松YEGの主目標</p>
+          <h3>2年次に協力する機会をつくる</h3>
+          <p class="goal-number">1件以上<span>事業後30日以内に合意</span></p>
+          <p class="goal-summary">班の問いを起点に、学校と聞き取り等の協力内容、双方の担当、候補時期を決める。</p>
+        </article>
+      </div>
+
+      <h3 class="subhead">達成の確認方法</h3>
+      <div class="table-frame">
+        <table class="measurements stack-table" role="table" aria-label="成果指標の測り方">
+          <thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">記録</th><th scope="col" role="columnheader">達成の判定</th></tr></thead>
+          <tbody role="rowgroup">
+            <tr role="row"><th scope="row" role="rowheader">個人の振り返り</th><td role="cell">学校が、①自分の興味・強み・大切にしたいことのうち一つ、②それが確かめられた当日の具体的な出来事、③次に試す行動の3項目を確認。3項目そろった人数を当日の参加生徒数で割る。</td></tr>
+            <tr role="row"><th scope="row" role="rowheader">班のA3シート</th><td role="cell">①高校生とYEG双方の見方、②対象と困りごと、③仮の解決案、④確認先と質問がそろった班数を数える。YEGの事業担当が問いを一覧にして学校へ渡す。</td></tr>
+            <tr role="row"><th scope="row" role="rowheader">次年度の協力記録</th><td role="cell">学校とYEG双方の窓口が、対象となる問い・協力内容・候補時期・担当を確認したものを1件と数える。たとえば「イベント参加の案内」を扱う班に、まつりの運営経験がある会員が2年次に聞き取りの機会を設ける。</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="member-note"><strong>YEG会員の学びの記録</strong>　対話役は「高校生から気づかされたこと」と「自分の仕事やYEGの活動で見直せること」を各一つ記録し、担当委員会で共有する。</p>
+
+      <h3 class="subhead">学校とYEGの役割分担</h3>
+      <ul class="handoff">
+        <li><strong>事前 ｜ 学校とYEG</strong>学校は自己理解で使った設問と班分けを共有。YEGは進路や仕事の経験が異なる対話役を組み、全員が4分で話せるよう事前にそろえる。</li>
+        <li><strong>当日 ｜ 学校・生徒・YEG</strong>学校は授業とのつながりを伝え、生徒が記録と発表を担当。YEGは現場の事情を一つ足し、「誰に何を聞けば確かめられる？」と問いかける。</li>
+        <li><strong>事後 ｜ 学校とYEGの窓口</strong>1週間を目安に、学校の学習結果の集計と班ごとの問いを持ち寄る。次年度に扱えそうな問いを選び、30日以内に協力の見通しを決める。</li>
+      </ul>
+    </section>
+
+    <section class="section new-page" id="references" aria-labelledby="references-title">
+      <h2 id="references-title">参考にした高校・YEGの連携事例</h2>
+      <div class="table-frame">
+        <table class="cases stack-table" role="table" aria-label="高校とYEGの連携事例の比較">
+          <thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">事例</th><th scope="col" role="columnheader">実施内容</th><th scope="col" role="columnheader">本事業への反映</th></tr></thead>
+          <tbody role="rowgroup">
+            <tr role="row"><th scope="row" role="rowheader">小松大谷高校 × 小松YEG<span class="case-year">石川県・2026年度</span></th><td role="cell">会員がテーブルを回り、高校生が異業種の社会人と3回対話した。<span class="source"><a href="https://komatsu-yeg.com/news/53158/">小松YEG 開催報告</a></span></td><td role="cell">参加規模と授業時間に合わせて2回の対話を設け、仕事や進路の違いに触れる。</td></tr>
+            <tr role="row"><th scope="row" role="rowheader">大野高校 × 大野YEG<span class="case-year">福井県・2026年度</span></th><td role="cell">地域課題を探究する1年生が地域の催しで進捗を発表し、YEGからコメントを受けた。<span class="source"><a href="https://www.daiko.ed.jp/dkompas/%E7%AC%AC%EF%BC%91%E5%AD%A6%E5%B9%B4-%E9%AB%98%E6%A0%A1%E7%94%9Fx%E5%A4%A7%E9%87%8Eyeg%E3%81%A8%E3%81%AE%E5%9C%B0%E5%9F%9F%E8%AA%B2%E9%A1%8C%E8%A7%A3%E6%B1%BA%E3%83%97%E3%83%AD%E3%82%B8%E3%82%A7/">福井県立大野高校 発表会報告</a></span></td><td role="cell">進捗を言葉にする場を設け、班同士の質問を次に調べる内容に反映する。</td></tr>
+            <tr role="row"><th scope="row" role="rowheader">厚木清南高校 × 厚木YEG<span class="case-year">神奈川県・2025〜2026年</span></th><td role="cell">生徒が会員企業の課題をグループで約5か月研究し、解決策を発表した。<span class="source"><a href="https://www.yeg-atsugi.jp/topics/2026/95110/">厚木YEG プレゼン大会報告</a></span></td><td role="cell">2年次に地域課題を調べる際、協力者へ相談できる経路を学校と決めておく。</td></tr>
+            <tr role="row"><th scope="row" role="rowheader">米子北斗高校 × 米子YEG<span class="case-year">鳥取県・2024年度から</span></th><td role="cell">高校生と地元企業が共同で商品を開発し、「よなご・マルシェ」で販売した。<span class="source"><a href="https://y-yeg.net/7%E6%9C%88%E4%BE%8B%E4%BC%9A%E5%A0%B1%E5%91%8A-5/">米子YEG 7月例会報告</a></span></td><td role="cell">将来、学校の課題研究で発信・販売等を試す場合の実践例として参照する。</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <aside class="conclusion" aria-labelledby="conclusion-title">
+        <h3 id="conclusion-title">結論と示唆</h3>
+        <p>初回打ち合わせで、<strong>自己理解の授業から引き継ぐ設問、2コマの時程と班配置、翌年度の協力を調整する双方の窓口</strong>をそろえます。学校が個人の学びを確かめ、YEGが地域の聞き取り先をつなぐところまで決めておくと、当日に出た問いを2年次の授業で扱えます。</p>
+      </aside>
+      <p class="doc-footer">公開資料確認 2026年12月10日 ｜ 人数・時程・目標値は企画上の想定</p>
+    </section>
+  </main>
+  <script>
+    document.getElementById('print').addEventListener('click', () => window.print());
+  </script>
+</body>
+</html>
